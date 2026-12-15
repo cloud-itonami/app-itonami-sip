@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sip-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSip",
+  "ontologySha256": "f79d87dcbf2de21b3acc69f3913a022fe2521bf8ef7b398d20d9af0d4b0cf523",
+  "ontologyMetadataSha256": "bae2b2b6c9f13511ef0cfddad028dc5615189b35702ce45d67ab12cb9ef9dca7",
+  "sdkTreeSha256": "103985b9eb22d263e554cd95a4e1090b02854e479c523e0e8e4313c2fb40486c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f3ff6c1e8e996762df2ad1d632d774c36df17ad9c6c4364487f1de8cbbc3ebfb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3cb56334325fe55522476b6aecdbae71ff9aa679f476ab6a1880f76f08ed66a6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5d4ff0a84efcde2b52333bdf06b345d71861b59f1c511667eb28a3b1e7d4e074"
+    },
+    {
+      "path": "sdk/ontology/actions/awakenSpirit.ts",
+      "sha256": "01bdd54db308d26f5aeeb67fc56e7ce134dec9b871fcfe25ef81b76ebb173076"
+    },
+    {
+      "path": "sdk/ontology/actions/compileRenderPipeline.ts",
+      "sha256": "b7ab8f8420465da1b1eea4141c57c87feb98171623636ffbb31bf79ac6d8f5a8"
+    },
+    {
+      "path": "sdk/ontology/actions/openResearchSession.ts",
+      "sha256": "5ac2759a386f9b29cb7ba49616e6cf62249f2f83e6a81a8ca40f06b76cd13083"
+    },
+    {
+      "path": "sdk/ontology/actions/surveyDistrict.ts",
+      "sha256": "3f17ed4d132be4dc7a94f002fb9f8003aa5f8edd8740b5c884ce455b2397cd89"
+    },
+    {
+      "path": "sdk/ontology/actions/syncKotobaRecord.ts",
+      "sha256": "5b43b43c7fed3cd9b2699c89c5a20af2432832de0003c64580b053cfdbabe818"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b8b0765c0629b7d70b0ba54ca084a7fdb989eb1851d88bc29e31f1c84c71bbbe"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5930526b38a39c4ebf1686400ced1833e756ceb357d480643bfcc3d113e72039"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRecord.ts",
+      "sha256": "d8b1c4a616ff4f6a95bfc9fae3885bb84579fc3d8062dcbc4dc03c351320e6de"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderPipeline.ts",
+      "sha256": "4b3a0642da8374d1ecaae42da5d3ffe5f03a8accbf5f3c7455a633857e9ae690"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchSession.ts",
+      "sha256": "3bbd0121fc054bd03a7e22cd1774a07b284bda3f912ce8cd04f2d3f01d4dd3a3"
+    },
+    {
+      "path": "sdk/ontology/objects/SpiritEntity.ts",
+      "sha256": "5f806bed088ba93d46738b718d784a17793b3d0428a1720ef323be8b68437797"
+    },
+    {
+      "path": "sdk/ontology/objects/StoryBibleArtifact.ts",
+      "sha256": "f6a65a9f917d1b885d3f86f0294ab44a24477f8826f7008232f1d46bed841dfc"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterCityDistrict.ts",
+      "sha256": "bc388d36678931a7af2feb1cc5305c1b885553c1d03e17e6502c4eee03a366cc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
