@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-sip
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.spiritinphysicssip.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-sip")
+  (:iri-base "https://itonami.cloud/ns/spirit-in-physics-sip#")
+
+  (class :spirit-in-physics-sip/SpiritEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/entityId)
+    (:required [:spirit-in-physics-sip/entityId :spirit-in-physics-sip/spiritName :spirit-in-physics-sip/spiritType :spirit-in-physics-sip/harmonyLevel :spirit-in-physics-sip/isDormant :spirit-in-physics-sip/lastAwakening :spirit-in-physics-sip/sessionId :spirit-in-physics-sip/artifactId])
+    (:invariant "spiritHarmonyLevel >= 0 && spiritHarmonyLevel <= 100 && (!isDormant || lastAwakening <= now)")
+    (:meaning "Domain invariant enforcing that a spirit entity's harmony level remains within the valid range of 0 to 100 and that dormant spirits cannot h"))
+
+  (class :spirit-in-physics-sip/WaterCityDistrict
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/districtId)
+    (:required [:spirit-in-physics-sip/districtId :spirit-in-physics-sip/districtName :spirit-in-physics-sip/elevationLevel :spirit-in-physics-sip/populationDensity :spirit-in-physics-sip/isAccessible :spirit-in-physics-sip/lastSurveyed :spirit-in-physics-sip/entityId :spirit-in-physics-sip/pipelineId])
+    (:invariant "isAccessible implies elevationLevel <= tidalThreshold")
+    (:meaning "Domain invariant ensuring that a water-city district cannot be marked accessible if its elevation level exceeds the tidal threshold for the"))
+
+  (class :spirit-in-physics-sip/StoryBibleArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/artifactId)
+    (:required [:spirit-in-physics-sip/artifactId :spirit-in-physics-sip/artifactTitle :spirit-in-physics-sip/chapterIndex :spirit-in-physics-sip/loreComplexity :spirit-in-physics-sip/isCanon :spirit-in-physics-sip/lastRevision])
+    (:invariant "isCompleted implies dataPointsCollected >= 0 && startedAt <= completedAt")
+    (:meaning "Domain invariant governing the lifecycle of a research session, ensuring that completed sessions cannot accumulate further data points and t"))
+
+  (class :spirit-in-physics-sip/ResearchSession
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/sessionId)
+    (:required [:spirit-in-physics-sip/sessionId :spirit-in-physics-sip/researcherName :spirit-in-physics-sip/hypothesisCount :spirit-in-physics-sip/dataPointsCollected :spirit-in-physics-sip/isCompleted :spirit-in-physics-sip/startedAt :spirit-in-physics-sip/recordId])
+    (:invariant "isSynced implies lastSyncedAt != null && replicationFactor >= 1")
+    (:meaning "Domain invariant ensuring that a Kotoba record marked as synced has a valid lastSyncedAt timestamp and that replication factor is at least 1"))
+
+  (class :spirit-in-physics-sip/KotobaRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/recordId)
+    (:required [:spirit-in-physics-sip/recordId :spirit-in-physics-sip/recordType :spirit-in-physics-sip/payloadSizeBytes :spirit-in-physics-sip/replicationFactor :spirit-in-physics-sip/isSynced :spirit-in-physics-sip/lastSyncedAt])
+    (:invariant "isActive implies frameBudgetMs > 0 && frameBudgetMs <= 33.33")
+    (:meaning "Domain invariant constraining the frame budget of an active render pipeline to remain within real-time rendering thresholds."))
+
+  (class :spirit-in-physics-sip/RenderPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:spirit-in-physics-sip/DomainGovernedArtifact])
+    (:primary-key :spirit-in-physics-sip/pipelineId)
+    (:required [:spirit-in-physics-sip/pipelineId :spirit-in-physics-sip/pipelineName :spirit-in-physics-sip/wgpuBackend :spirit-in-physics-sip/frameBudgetMs :spirit-in-physics-sip/isActive :spirit-in-physics-sip/lastCompiledAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A GPU rendering pipeline configuration managed through kami-engine-sdk and kami-render for visual output."))
+
+  (relation :spirit-in-physics-sip/spiritDwellsInDistrict
+    (:from :spirit-in-physics-sip/SpiritEntity)
+    (:to :spirit-in-physics-sip/WaterCityDistrict)
+    (:foreign-key :spirit-in-physics-sip/entityId))
+
+  (relation :spirit-in-physics-sip/researchSessionInvestigatesSpirit
+    (:from :spirit-in-physics-sip/ResearchSession)
+    (:to :spirit-in-physics-sip/SpiritEntity)
+    (:foreign-key :spirit-in-physics-sip/sessionId))
+
+  (relation :spirit-in-physics-sip/storyBibleInformsSpirit
+    (:from :spirit-in-physics-sip/StoryBibleArtifact)
+    (:to :spirit-in-physics-sip/SpiritEntity)
+    (:foreign-key :spirit-in-physics-sip/artifactId))
+
+  (relation :spirit-in-physics-sip/kotobaRecordStoresResearch
+    (:from :spirit-in-physics-sip/KotobaRecord)
+    (:to :spirit-in-physics-sip/ResearchSession)
+    (:foreign-key :spirit-in-physics-sip/recordId))
+
+  (relation :spirit-in-physics-sip/renderPipelineVisualizesDistrict
+    (:from :spirit-in-physics-sip/RenderPipeline)
+    (:to :spirit-in-physics-sip/WaterCityDistrict)
+    (:foreign-key :spirit-in-physics-sip/pipelineId))
+
+  (action :spirit-in-physics-sip/awaken-spirit
+    (:target :spirit-in-physics-sip/SpiritEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp."))
+
+  (action :spirit-in-physics-sip/survey-district
+    (:target :spirit-in-physics-sip/WaterCityDistrict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp."))
+
+  (action :spirit-in-physics-sip/open-research-session
+    (:target :spirit-in-physics-sip/ResearchSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection."))
+
+  (action :spirit-in-physics-sip/sync-kotoba-record
+    (:target :spirit-in-physics-sip/KotobaRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp."))
+
+  (action :spirit-in-physics-sip/compile-render-pipeline
+    (:target :spirit-in-physics-sip/RenderPipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compile the render pipeline to WASM via kami-render, updating the last compiled timestamp and activating the pipeline."))
+
+)
