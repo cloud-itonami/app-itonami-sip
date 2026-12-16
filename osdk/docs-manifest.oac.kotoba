@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-sip
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.spiritinphysicssip.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-sip")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 891)
+    (:md/sha256 "edc4bf2b1103dc3ac8ce13bd94e6b1b2b7af1b97640d21a9462cf30cb77da13c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9740)
+    (:md/sha256 "6e721f84a1682f83d9e400c94645fcccfe652ad5451547b8150bc891084945ed"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/ARCHITECTURE.md")
+    (:md/role :spec)
+    (:md/bytes 5542)
+    (:md/sha256 "be38893fe53c025448548218efee081006ec17c533163ef40d7431344416bd1c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/p2-shared-index.md")
+    (:md/role :doc)
+    (:md/bytes 4223)
+    (:md/sha256 "63532b8a18b9a1ad1cecdf272717308fa972851d3aa20569cebd87cb5be0b410"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/p3b-data-collection.md")
+    (:md/role :doc)
+    (:md/bytes 3948)
+    (:md/sha256 "f4f79dad06057d66540edc212c4c841ba4e9546051020e76ee6d679d369a5d77"))
+
+)

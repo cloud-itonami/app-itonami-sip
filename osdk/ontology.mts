@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-sip under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objSpiritEntity = defineObject({
   apiName: "SpiritEntity",
   displayName: "Spirit Entity",
   pluralDisplayName: "Spirit Entitys",
-  description: "A living spirit character within the Spirit in Physics world, representing the player's companion or NPC presence in the water-city.",
+  description: "A living spirit character in the SIP world, representing the game's inhabitants that players can interact with and accompany.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,65 +136,19 @@ export const objSpiritEntity = defineObject({
     entityId: str(),
     spiritName: str(),
     spiritType: str(),
-    harmonyLevel: int(),
-    isDormant: bool(),
-    lastAwakening: ts(),
+    affinityLevel: int(),
+    isAwakened: bool(),
+    awakenedAt: ts(),
+    lastInteractionAt: ts(),
     sessionId: str(),
     artifactId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWaterCityDistrict = defineObject({
-  apiName: "WaterCityDistrict",
-  displayName: "Water City District",
-  pluralDisplayName: "Water City Districts",
-  description: "A geographic district within the water-city Tokyo 2065 setting where spirits and storylines are situated.",
-  primaryKeyPropertyApiName: "districtId",
-  titlePropertyApiName: "districtId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    districtId: str(),
-    districtName: str(),
-    elevationLevel: int(),
-    populationDensity: dbl(),
-    isAccessible: bool(),
-    lastSurveyed: ts(),
-    entityId: str(),
-    pipelineId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStoryBibleArtifact = defineObject({
-  apiName: "StoryBibleArtifact",
-  displayName: "Story Bible Artifact",
-  pluralDisplayName: "Story Bible Artifacts",
-  description: "A canonical narrative artifact from the source story-bible repository that governs in-game content and lore.",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "artifactId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    artifactId: str(),
-    artifactTitle: str(),
-    chapterIndex: int(),
-    loreComplexity: dbl(),
-    isCanon: bool(),
-    lastRevision: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -160,22 +158,54 @@ export const objResearchSession = defineObject({
   apiName: "ResearchSession",
   displayName: "Research Session",
   pluralDisplayName: "Research Sessions",
-  description: "An active research session where the player investigates spirit phenomena and lore within the game world.",
+  description: "A session in which a researcher studies the spirit-in-physics phenomena, collecting data and generating lore.",
   primaryKeyPropertyApiName: "sessionId",
   titlePropertyApiName: "sessionId",
   implementsInterfaces: interfaceMapping,
   properties: {
     sessionId: str(),
-    researcherName: str(),
-    hypothesisCount: int(),
-    dataPointsCollected: int(),
-    isCompleted: bool(),
+    researcherId: str(),
+    sessionStatus: str(),
     startedAt: ts(),
+    closedAt: ts(),
+    dataPointsCollected: int(),
+    isDeepSurvey: bool(),
     recordId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objStoryBibleArtifact = defineObject({
+  apiName: "StoryBibleArtifact",
+  displayName: "Story Bible Artifact",
+  pluralDisplayName: "Story Bible Artifacts",
+  description: "A canonical lore document from the story-bible source of truth that governs narrative consistency across the SIP world.",
+  primaryKeyPropertyApiName: "artifactId",
+  titlePropertyApiName: "artifactId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    artifactId: str(),
+    artifactTitle: str(),
+    artifactCategory: str(),
+    contentDigest: str(),
+    isCanonical: bool(),
+    lastSyncedAt: ts(),
+    revisionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -185,21 +215,25 @@ export const objKotobaRecord = defineObject({
   apiName: "KotobaRecord",
   displayName: "Kotoba Record",
   pluralDisplayName: "Kotoba Records",
-  description: "A content-addressed durable record in the Kotoba distributed layer, used for persistent game state and cross-node synchronization.",
+  description: "A content-addressed durable record in the Kotoba distributed layer, used for game state persistence and cross-node consistency.",
   primaryKeyPropertyApiName: "recordId",
   titlePropertyApiName: "recordId",
   implementsInterfaces: interfaceMapping,
   properties: {
     recordId: str(),
+    recordNamespace: str(),
     recordType: str(),
-    payloadSizeBytes: int(),
-    replicationFactor: int(),
+    payloadDigest: str(),
     isSynced: bool(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    syncedAt: ts(),
+    replicationFactor: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,97 +243,131 @@ export const objRenderPipeline = defineObject({
   apiName: "RenderPipeline",
   displayName: "Render Pipeline",
   pluralDisplayName: "Render Pipelines",
-  description: "A GPU rendering pipeline configuration managed through kami-engine-sdk and kami-render for visual output.",
+  description: "A GPU render pipeline configuration that compiles game scenes via kami-render (Rust/wgpu) into WebGPU output.",
   primaryKeyPropertyApiName: "pipelineId",
   titlePropertyApiName: "pipelineId",
   implementsInterfaces: interfaceMapping,
   properties: {
     pipelineId: str(),
     pipelineName: str(),
-    wgpuBackend: str(),
-    frameBudgetMs: dbl(),
-    isActive: bool(),
-    lastCompiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    renderBackend: str(),
+    targetResolutionWidth: int(),
+    targetResolutionHeight: int(),
+    isCompiled: bool(),
+    compiledAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSpiritDwellsInDistrict = defineLink({
-  apiName: "spiritDwellsInDistrict",
+export const objWaterCityDistrict = defineObject({
+  apiName: "WaterCityDistrict",
+  displayName: "Water City District",
+  pluralDisplayName: "Water City Districts",
+  description: "A geographic district within the water-city Tokyo 2065 setting, each with its own spirit population and lore.",
+  primaryKeyPropertyApiName: "districtId",
+  titlePropertyApiName: "districtId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    districtId: str(),
+    districtName: str(),
+    populationDensity: dbl(),
+    isSurveyed: bool(),
+    surveyedAt: ts(),
+    loreCompleteness: dbl(),
+    elevation: dbl(),
+    entityId: str(),
+    pipelineId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkSpiritResidesInDistrict = defineLink({
+  apiName: "spiritResidesInDistrict",
   one: {
     object: objSpiritEntity,
     metadata: {
-      apiName: "residentSpirits",
-      displayName: "residentSpirits",
-      pluralDisplayName: "residentSpirits",
+      apiName: "residingSpirits",
+      displayName: "residingSpirits",
+      pluralDisplayName: "residingSpirits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWaterCityDistrict,
     metadata: {
-      apiName: "dwellingDistrict",
-      displayName: "dwellingDistrict",
-      pluralDisplayName: "dwellingDistrict",
+      apiName: "hostDistrict",
+      displayName: "hostDistrict",
+      pluralDisplayName: "hostDistrict",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkResearchSessionInvestigatesSpirit = defineLink({
-  apiName: "researchSessionInvestigatesSpirit",
+export const linkResearchSessionStudiesSpirit = defineLink({
+  apiName: "researchSessionStudiesSpirit",
   one: {
     object: objResearchSession,
     metadata: {
-      apiName: "investigatedSpirits",
-      displayName: "investigatedSpirits",
-      pluralDisplayName: "investigatedSpirits",
+      apiName: "studiedSpirits",
+      displayName: "studiedSpirits",
+      pluralDisplayName: "studiedSpirits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSpiritEntity,
     metadata: {
-      apiName: "investigatingSession",
-      displayName: "investigatingSession",
-      pluralDisplayName: "investigatingSession",
+      apiName: "researchSession",
+      displayName: "researchSession",
+      pluralDisplayName: "researchSession",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "sessionId",
 });
 
-export const linkStoryBibleInformsSpirit = defineLink({
-  apiName: "storyBibleInformsSpirit",
+export const linkStoryBibleGovernsSpirit = defineLink({
+  apiName: "storyBibleGovernsSpirit",
   one: {
     object: objStoryBibleArtifact,
     metadata: {
-      apiName: "derivedSpirits",
-      displayName: "derivedSpirits",
-      pluralDisplayName: "derivedSpirits",
+      apiName: "governedSpirits",
+      displayName: "governedSpirits",
+      pluralDisplayName: "governedSpirits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSpiritEntity,
     metadata: {
-      apiName: "sourceArtifact",
-      displayName: "sourceArtifact",
-      pluralDisplayName: "sourceArtifact",
+      apiName: "governingArtifact",
+      displayName: "governingArtifact",
+      pluralDisplayName: "governingArtifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "artifactId",
 });
 
-export const linkKotobaRecordStoresResearch = defineLink({
-  apiName: "kotobaRecordStoresResearch",
+export const linkKotobaRecordStoresSession = defineLink({
+  apiName: "kotobaRecordStoresSession",
   one: {
     object: objKotobaRecord,
     metadata: {
@@ -312,17 +380,17 @@ export const linkKotobaRecordStoresResearch = defineLink({
   toMany: {
     object: objResearchSession,
     metadata: {
-      apiName: "storingRecord",
-      displayName: "storingRecord",
-      pluralDisplayName: "storingRecord",
+      apiName: "storageRecord",
+      displayName: "storageRecord",
+      pluralDisplayName: "storageRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "recordId",
 });
 
-export const linkRenderPipelineVisualizesDistrict = defineLink({
-  apiName: "renderPipelineVisualizesDistrict",
+export const linkRenderPipelineRendersDistrict = defineLink({
+  apiName: "renderPipelineRendersDistrict",
   one: {
     object: objRenderPipeline,
     metadata: {
@@ -344,36 +412,63 @@ export const linkRenderPipelineVisualizesDistrict = defineLink({
   manyForeignKeyProperty: "pipelineId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "spiritInPhysicsSipToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "spiritInPhysicsSipGovernedRecords",
+      displayName: "spiritInPhysicsSipGovernedRecords",
+      pluralDisplayName: "spiritInPhysicsSipGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSpiritEntity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "spiritInPhysicsSipToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "spiritInPhysicsSipDomainItems",
+      displayName: "spiritInPhysicsSipDomainItems",
+      pluralDisplayName: "spiritInPhysicsSipDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSpiritEntity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionAwakenSpirit = defineCreateObjectAction({
   objectType: objSpiritEntity,
   apiName: "awaken-spirit",
   displayName: "Awaken Spirit",
-  description: "Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.",
+  description: "Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     spiritName: reqStr(),
     spiritType: reqStr(),
-    harmonyLevel: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSurveyDistrict = defineCreateObjectAction({
-  objectType: objWaterCityDistrict,
-  apiName: "survey-district",
-  displayName: "Survey District",
-  description: "Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    districtId: reqStr(),
-    districtName: reqStr(),
-    elevationLevel: reqInt(),
-    populationDensity: reqDbl(),
+    affinityLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +481,32 @@ export const actionOpenResearchSession = defineCreateObjectAction({
   objectType: objResearchSession,
   apiName: "open-research-session",
   displayName: "Open Research Session",
-  description: "Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.",
+  description: "Opens a new research session with the given researcher, setting status to active and recording the start time.",
   status: "active",
   parameterConfiguration: {
     sessionId: reqStr(),
-    researcherName: reqStr(),
-    hypothesisCount: reqInt(),
-    dataPointsCollected: reqInt(),
+    researcherId: reqStr(),
+    sessionStatus: reqStr(),
+    startedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSurveyDistrict = defineCreateObjectAction({
+  objectType: objWaterCityDistrict,
+  apiName: "survey-district",
+  displayName: "Survey District",
+  description: "Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.",
+  status: "active",
+  parameterConfiguration: {
+    districtId: reqStr(),
+    districtName: reqStr(),
+    populationDensity: reqDbl(),
+    isSurveyed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +519,13 @@ export const actionSyncKotobaRecord = defineCreateObjectAction({
   objectType: objKotobaRecord,
   apiName: "sync-kotoba-record",
   displayName: "Sync Kotoba Record",
-  description: "Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.",
+  description: "Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.",
   status: "active",
   parameterConfiguration: {
     recordId: reqStr(),
+    recordNamespace: reqStr(),
     recordType: reqStr(),
-    payloadSizeBytes: reqInt(),
-    replicationFactor: reqInt(),
+    payloadDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +538,13 @@ export const actionCompileRenderPipeline = defineCreateObjectAction({
   objectType: objRenderPipeline,
   apiName: "compile-render-pipeline",
   displayName: "Compile Render Pipeline",
-  description: "Compile the render pipeline to WASM via kami-render, updating the last compiled timestamp and activating the pipeline.",
+  description: "Compiles the render pipeline to WASM via kami-render, setting isCompiled to true and recording the compilation time.",
   status: "active",
   parameterConfiguration: {
     pipelineId: reqStr(),
     pipelineName: reqStr(),
-    wgpuBackend: reqStr(),
-    frameBudgetMs: reqDbl(),
+    renderBackend: reqStr(),
+    targetResolutionWidth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

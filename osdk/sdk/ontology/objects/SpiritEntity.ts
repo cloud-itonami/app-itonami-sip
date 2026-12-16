@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WaterCityDistrict } from './WaterCityDistrict.js';
 import type { ResearchSession } from './ResearchSession.js';
 import type { StoryBibleArtifact } from './StoryBibleArtifact.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,15 +21,19 @@ import type {
 
 export namespace SpiritEntity {
   export type PropertyKeys =
+    | 'affinityLevel'
     | 'artifactId'
+    | 'awakenedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harmonyLevel'
-    | 'isDormant'
-    | 'lastAwakening'
+    | 'isAwakened'
+    | 'lastInteractionAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionId'
     | 'spiritName'
     | 'spiritType'
@@ -35,18 +41,38 @@ export namespace SpiritEntity {
     | 'validationDigest';
 
   export interface Links {
-    readonly investigatingSession: $SingleLinkAccessor<ResearchSession>;
-    readonly residentSpirits: WaterCityDistrict.ObjectSet;
-    readonly sourceArtifact: $SingleLinkAccessor<StoryBibleArtifact>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingArtifact: $SingleLinkAccessor<StoryBibleArtifact>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly researchSession: $SingleLinkAccessor<ResearchSession>;
+    readonly residingSpirits: WaterCityDistrict.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AffinityLevel'
+     */
+    readonly affinityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ArtifactId'
      */
     readonly artifactId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AwakenedAt'
+     */
+    readonly awakenedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +106,27 @@ export namespace SpiritEntity {
     /**
      *   property status: active
      *
-     *   display name: 'HarmonyLevel'
+     *   display name: 'IsAwakened'
      */
-    readonly harmonyLevel: $PropType['integer'] | undefined;
+    readonly isAwakened: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDormant'
+     *   display name: 'LastInteractionAt'
      */
-    readonly isDormant: $PropType['boolean'] | undefined;
+    readonly lastInteractionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAwakening'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAwakening: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +187,7 @@ export interface SpiritEntity extends $ObjectTypeDefinition {
     strictProps: SpiritEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SpiritEntity';
-    description: "A living spirit character within the Spirit in Physics world, representing the player's companion or NPC presence in the water-city.";
+    description: "A living spirit character in the SIP world, representing the game's inhabitants that players can interact with and accompany.";
     displayName: 'Spirit Entity';
     icon: {
       type: 'blueprint';
@@ -164,15 +196,17 @@ export interface SpiritEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      investigatingSession: $ObjectMetadata.Link<ResearchSession, false>;
-      residentSpirits: $ObjectMetadata.Link<WaterCityDistrict, true>;
-      sourceArtifact: $ObjectMetadata.Link<StoryBibleArtifact, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingArtifact: $ObjectMetadata.Link<StoryBibleArtifact, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      researchSession: $ObjectMetadata.Link<ResearchSession, false>;
+      residingSpirits: $ObjectMetadata.Link<WaterCityDistrict, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -181,9 +215,27 @@ export interface SpiritEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AffinityLevel'
+       */
+      affinityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ArtifactId'
        */
       artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AwakenedAt'
+       */
+      awakenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,21 +269,27 @@ export interface SpiritEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarmonyLevel'
+       *   display name: 'IsAwakened'
        */
-      harmonyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      isAwakened: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDormant'
+       *   display name: 'LastInteractionAt'
        */
-      isDormant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastInteractionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAwakening'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAwakening: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

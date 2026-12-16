@@ -17,24 +17,34 @@ import type {
 
 export namespace StoryBibleArtifact {
   export type PropertyKeys =
+    | 'artifactCategory'
     | 'artifactId'
     | 'artifactTitle'
-    | 'chapterIndex'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCanon'
-    | 'lastRevision'
-    | 'loreComplexity'
+    | 'isCanonical'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedSpirits: SpiritEntity.ObjectSet;
+    readonly governedSpirits: SpiritEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactCategory'
+     */
+    readonly artifactCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +60,15 @@ export namespace StoryBibleArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ChapterIndex'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chapterIndex: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +96,33 @@ export namespace StoryBibleArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsCanon'
+     *   display name: 'IsCanonical'
      */
-    readonly isCanon: $PropType['boolean'] | undefined;
+    readonly isCanonical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRevision'
+     *   display name: 'LastSyncedAt'
      */
-    readonly lastRevision: $PropType['timestamp'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoreComplexity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loreComplexity: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevisionCount'
+     */
+    readonly revisionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface StoryBibleArtifact extends $ObjectTypeDefinition {
     strictProps: StoryBibleArtifact.StrictProps;
     requiredProps: 'artifactId';
     apiName: 'StoryBibleArtifact';
-    description: 'A canonical narrative artifact from the source story-bible repository that governs in-game content and lore.';
+    description: 'A canonical lore document from the story-bible source of truth that governs narrative consistency across the SIP world.';
     displayName: 'Story Bible Artifact';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface StoryBibleArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedSpirits: $ObjectMetadata.Link<SpiritEntity, true>;
+      governedSpirits: $ObjectMetadata.Link<SpiritEntity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'artifactId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactCategory'
+       */
+      artifactCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +207,15 @@ export interface StoryBibleArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChapterIndex'
+       *   display name: 'CanonicalTargetId'
        */
-      chapterIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +243,33 @@ export interface StoryBibleArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCanon'
+       *   display name: 'IsCanonical'
        */
-      isCanon: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCanonical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRevision'
+       *   display name: 'LastSyncedAt'
        */
-      lastRevision: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoreComplexity'
+       *   display name: 'OntologyVerificationState'
        */
-      loreComplexity: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevisionCount'
+       */
+      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

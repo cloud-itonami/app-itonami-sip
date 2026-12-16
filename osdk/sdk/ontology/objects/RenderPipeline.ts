@@ -17,24 +17,40 @@ import type {
 
 export namespace RenderPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'frameBudgetMs'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastCompiledAt'
+    | 'isCompiled'
+    | 'ontologyVerificationState'
     | 'pipelineId'
     | 'pipelineName'
+    | 'renderBackend'
+    | 'repositoryAnchorId'
+    | 'targetResolutionHeight'
+    | 'targetResolutionWidth'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wgpuBackend';
+    | 'validationDigest';
 
   export interface Links {
     readonly renderedDistricts: WaterCityDistrict.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompiledAt'
+     */
+    readonly compiledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,27 +72,21 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'FrameBudgetMs'
-     */
-    readonly frameBudgetMs: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsCompiled'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isCompiled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCompiledAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCompiledAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,6 +102,30 @@ export namespace RenderPipeline {
     /**
      *   property status: active
      *
+     *   display name: 'RenderBackend'
+     */
+    readonly renderBackend: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetResolutionHeight'
+     */
+    readonly targetResolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetResolutionWidth'
+     */
+    readonly targetResolutionWidth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -101,12 +135,6 @@ export namespace RenderPipeline {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WgpuBackend'
-     */
-    readonly wgpuBackend: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     strictProps: RenderPipeline.StrictProps;
     requiredProps: 'pipelineId';
     apiName: 'RenderPipeline';
-    description: 'A GPU rendering pipeline configuration managed through kami-engine-sdk and kami-render for visual output.';
+    description: 'A GPU render pipeline configuration that compiles game scenes via kami-render (Rust/wgpu) into WebGPU output.';
     displayName: 'Render Pipeline';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       renderedDistricts: $ObjectMetadata.Link<WaterCityDistrict, true>;
@@ -158,6 +186,18 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
     primaryKeyApiName: 'pipelineId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompiledAt'
+       */
+      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,27 +219,21 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameBudgetMs'
-       */
-      frameBudgetMs: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsCompiled'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompiled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCompiledAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCompiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +249,30 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RenderBackend'
+       */
+      renderBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetResolutionHeight'
+       */
+      targetResolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetResolutionWidth'
+       */
+      targetResolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -224,12 +282,6 @@ export interface RenderPipeline extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WgpuBackend'
-       */
-      wgpuBackend: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RenderPipeline';
     status: 'ACTIVE';
