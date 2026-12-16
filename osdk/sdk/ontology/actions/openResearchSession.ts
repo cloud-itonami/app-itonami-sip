@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openResearchSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closedAt: {
+      displayName: 'ClosedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -20,7 +32,7 @@ export namespace openResearchSession {
     dataPointsCollected: {
       displayName: 'DataPointsCollected';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     egressPermitted: {
@@ -41,17 +53,17 @@ export namespace openResearchSession {
       nullable: false;
       type: 'string';
     };
-    hypothesisCount: {
-      displayName: 'HypothesisCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    isDeepSurvey: {
+      displayName: 'IsDeepSurvey';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     recordId: {
       displayName: 'RecordId';
@@ -59,8 +71,14 @@ export namespace openResearchSession {
       nullable: true;
       type: 'string';
     };
-    researcherName: {
-      displayName: 'ResearcherName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    researcherId: {
+      displayName: 'ResearcherId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,10 +89,16 @@ export namespace openResearchSession {
       nullable: false;
       type: 'string';
     };
+    sessionStatus: {
+      displayName: 'SessionStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -92,12 +116,16 @@ export namespace openResearchSession {
   };
 
   /**
-   * Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.
+   * Opens a new research session with the given researcher, setting status to active and recording the start time.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dataPointsCollected: ActionParam.PrimitiveType<'integer'>;
+    readonly dataPointsCollected?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +133,21 @@ export namespace openResearchSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hypothesisCount: ActionParam.PrimitiveType<'integer'>;
+    readonly isDeepSurvey?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly recordId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly researcherName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly researcherId: ActionParam.PrimitiveType<'string'>;
 
     readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +157,7 @@ export namespace openResearchSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.
+     * Opens a new research session with the given researcher, setting status to active and recording the start time.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openResearchSession.Params,
@@ -140,30 +172,34 @@ export namespace openResearchSession {
 }
 
 /**
- * Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.
+ * Opens a new research session with the given researcher, setting status to active and recording the start time.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [closedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} dataPointsCollected
+ * @param {ActionParam.PrimitiveType<"integer">} [dataPointsCollected]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} hypothesisCount
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeepSurvey]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [recordId]
- * @param {ActionParam.PrimitiveType<"string">} researcherName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} researcherId
  * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} sessionStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openResearchSession extends ActionDefinition<openResearchSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openResearchSession';
-    description: 'Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.';
+    description: 'Opens a new research session with the given researcher, setting status to active and recording the start time.';
     displayName: 'Open Research Session';
     modifiedEntities: {
       ResearchSession: {

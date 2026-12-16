@@ -2,7 +2,7 @@
   "actionTypes": {
     "awaken-spirit": {
       "apiName": "awaken-spirit",
-      "description": "Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.",
+      "description": "Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.",
       "displayName": "Awaken Spirit",
       "operations": [
         {
@@ -11,12 +11,39 @@
         }
       ],
       "parameters": {
+        "affinityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AffinityLevel",
+          "required": true,
+          "typeClasses": []
+        },
         "artifactId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ArtifactId",
+          "required": false,
+          "typeClasses": []
+        },
+        "awakenedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AwakenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -109,30 +136,39 @@
             }
           }
         },
-        "harmonyLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HarmonyLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "isDormant": {
+        "isAwakened": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDormant",
+          "displayName": "IsAwakened",
           "required": false,
           "typeClasses": []
         },
-        "lastAwakening": {
+        "lastInteractionAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAwakening",
+          "displayName": "LastInteractionAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -187,7 +223,7 @@
     },
     "compile-render-pipeline": {
       "apiName": "compile-render-pipeline",
-      "description": "Compile the render pipeline to WASM via kami-render, updating the last compiled timestamp and activating the pipeline.",
+      "description": "Compiles the render pipeline to WASM via kami-render, setting isCompiled to true and recording the compilation time.",
       "displayName": "Compile Render Pipeline",
       "operations": [
         {
@@ -196,6 +232,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compiledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompiledAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,15 +295,6 @@
             }
           }
         },
-        "frameBudgetMs": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FrameBudgetMs",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -285,21 +330,21 @@
             }
           }
         },
-        "isActive": {
+        "isCompiled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsCompiled",
           "required": false,
           "typeClasses": []
         },
-        "lastCompiledAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastCompiledAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -321,6 +366,42 @@
           "required": true,
           "typeClasses": []
         },
+        "renderBackend": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenderBackend",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetResolutionHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TargetResolutionHeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetResolutionWidth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TargetResolutionWidth",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -338,15 +419,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wgpuBackend": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WgpuBackend",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.compile-render-pipeline",
@@ -354,7 +426,7 @@
     },
     "open-research-session": {
       "apiName": "open-research-session",
-      "description": "Create a new research session for investigating spirit phenomena, initializing hypothesis tracking and data collection.",
+      "description": "Opens a new research session with the given researcher, setting status to active and recording the start time.",
       "displayName": "Open Research Session",
       "operations": [
         {
@@ -363,6 +435,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,7 +468,7 @@
           },
           "description": "",
           "displayName": "DataPointsCollected",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -452,21 +542,21 @@
             }
           }
         },
-        "hypothesisCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HypothesisCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "isCompleted": {
+        "isDeepSurvey": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "IsDeepSurvey",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -479,12 +569,21 @@
           "required": false,
           "typeClasses": []
         },
-        "researcherName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResearcherName",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "researcherId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResearcherId",
           "required": true,
           "typeClasses": []
         },
@@ -497,13 +596,22 @@
           "required": true,
           "typeClasses": []
         },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +638,7 @@
     },
     "survey-district": {
       "apiName": "survey-district",
-      "description": "Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.",
+      "description": "Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.",
       "displayName": "Survey District",
       "operations": [
         {
@@ -539,6 +647,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -575,13 +692,13 @@
           "required": true,
           "typeClasses": []
         },
-        "elevationLevel": {
+        "elevation": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ElevationLevel",
-          "required": true,
+          "displayName": "Elevation",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -655,21 +772,30 @@
             }
           }
         },
-        "isAccessible": {
+        "isSurveyed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAccessible",
+          "displayName": "IsSurveyed",
+          "required": true,
+          "typeClasses": []
+        },
+        "loreCompleteness": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LoreCompleteness",
           "required": false,
           "typeClasses": []
         },
-        "lastSurveyed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastSurveyed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -689,6 +815,24 @@
           "description": "",
           "displayName": "PopulationDensity",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "surveyedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SurveyedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -715,7 +859,7 @@
     },
     "sync-kotoba-record": {
       "apiName": "sync-kotoba-record",
-      "description": "Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.",
+      "description": "Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.",
       "displayName": "Sync Kotoba Record",
       "operations": [
         {
@@ -724,6 +868,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -813,21 +966,21 @@
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "payloadSizeBytes": {
+        "payloadDigest": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PayloadSizeBytes",
+          "displayName": "PayloadDigest",
           "required": true,
           "typeClasses": []
         },
@@ -837,6 +990,15 @@
           },
           "description": "",
           "displayName": "RecordId",
+          "required": true,
+          "typeClasses": []
+        },
+        "recordNamespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordNamespace",
           "required": true,
           "typeClasses": []
         },
@@ -855,7 +1017,25 @@
           },
           "description": "",
           "displayName": "ReplicationFactor",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SyncedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -883,117 +1063,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sip under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KotobaRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1005,7 +1177,7 @@
           "apiName": "storedSessions",
           "cardinality": "MANY",
           "displayName": "storedSessions",
-          "linkTypeRid": "ri.KotobaRecord.kotoba-record-stores-research.ResearchSession",
+          "linkTypeRid": "ri.KotobaRecord.kotoba-record-stores-session.ResearchSession",
           "objectTypeApiName": "ResearchSession",
           "status": "ACTIVE"
         }
@@ -1014,7 +1186,7 @@
         "aliases": [],
         "apiName": "KotobaRecord",
         "datasources": [],
-        "description": "A content-addressed durable record in the Kotoba distributed layer, used for persistent game state and cross-node synchronization.",
+        "description": "A content-addressed durable record in the Kotoba distributed layer, used for game state persistence and cross-node consistency.",
         "displayName": "Kotoba Record",
         "icon": {
           "color": "#2D72D2",
@@ -1024,6 +1196,18 @@
         "pluralDisplayName": "",
         "primaryKey": "recordId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1084,24 +1268,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.KotobaRecord.lastSyncedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSizeBytes": {
+          "payloadDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.KotobaRecord.payloadSizeBytes",
+            "displayName": "PayloadDigest",
+            "rid": "ri.KotobaRecord.payloadDigest",
             "status": {
               "type": "active"
             },
@@ -1114,6 +1298,18 @@
             },
             "displayName": "RecordId",
             "rid": "ri.KotobaRecord.recordId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordNamespace": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecordNamespace",
+            "rid": "ri.KotobaRecord.recordNamespace",
             "status": {
               "type": "active"
             },
@@ -1138,6 +1334,30 @@
             },
             "displayName": "ReplicationFactor",
             "rid": "ri.KotobaRecord.replicationFactor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SyncedAt",
+            "rid": "ri.KotobaRecord.syncedAt",
             "status": {
               "type": "active"
             },
@@ -1178,7 +1398,7 @@
     "RenderPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1190,7 +1410,7 @@
           "apiName": "renderedDistricts",
           "cardinality": "MANY",
           "displayName": "renderedDistricts",
-          "linkTypeRid": "ri.RenderPipeline.render-pipeline-visualizes-district.WaterCityDistrict",
+          "linkTypeRid": "ri.RenderPipeline.render-pipeline-renders-district.WaterCityDistrict",
           "objectTypeApiName": "WaterCityDistrict",
           "status": "ACTIVE"
         }
@@ -1199,7 +1419,7 @@
         "aliases": [],
         "apiName": "RenderPipeline",
         "datasources": [],
-        "description": "A GPU rendering pipeline configuration managed through kami-engine-sdk and kami-render for visual output.",
+        "description": "A GPU render pipeline configuration that compiles game scenes via kami-render (Rust/wgpu) into WebGPU output.",
         "displayName": "Render Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1209,6 +1429,30 @@
         "pluralDisplayName": "",
         "primaryKey": "pipelineId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compiledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompiledAt",
+            "rid": "ri.RenderPipeline.compiledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1245,18 +1489,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameBudgetMs": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FrameBudgetMs",
-            "rid": "ri.RenderPipeline.frameBudgetMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1269,24 +1501,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isCompiled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RenderPipeline.isActive",
+            "displayName": "IsCompiled",
+            "rid": "ri.RenderPipeline.isCompiled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCompiledAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastCompiledAt",
-            "rid": "ri.RenderPipeline.lastCompiledAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderPipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1317,6 +1549,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "renderBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderBackend",
+            "rid": "ri.RenderPipeline.renderBackend",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetResolutionHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetResolutionHeight",
+            "rid": "ri.RenderPipeline.targetResolutionHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetResolutionWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetResolutionWidth",
+            "rid": "ri.RenderPipeline.targetResolutionWidth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1340,18 +1620,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wgpuBackend": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WgpuBackend",
-            "rid": "ri.RenderPipeline.wgpuBackend",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RenderPipeline",
@@ -1363,7 +1631,7 @@
     "ResearchSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1372,19 +1640,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "investigatedSpirits",
+          "apiName": "studiedSpirits",
           "cardinality": "MANY",
-          "displayName": "investigatedSpirits",
-          "linkTypeRid": "ri.ResearchSession.research-session-investigates-spirit.SpiritEntity",
+          "displayName": "studiedSpirits",
+          "linkTypeRid": "ri.ResearchSession.research-session-studies-spirit.SpiritEntity",
           "objectTypeApiName": "SpiritEntity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "storingRecord",
+          "apiName": "storageRecord",
           "cardinality": "ONE",
-          "displayName": "storingRecord",
+          "displayName": "storageRecord",
           "foreignKeyPropertyApiName": "recordId",
-          "linkTypeRid": "ri.KotobaRecord.kotoba-record-stores-research.ResearchSession",
+          "linkTypeRid": "ri.KotobaRecord.kotoba-record-stores-session.ResearchSession",
           "objectTypeApiName": "KotobaRecord",
           "status": "ACTIVE"
         }
@@ -1393,7 +1661,7 @@
         "aliases": [],
         "apiName": "ResearchSession",
         "datasources": [],
-        "description": "An active research session where the player investigates spirit phenomena and lore within the game world.",
+        "description": "A session in which a researcher studies the spirit-in-physics phenomena, collecting data and generating lore.",
         "displayName": "Research Session",
         "icon": {
           "color": "#2D72D2",
@@ -1403,6 +1671,30 @@
         "pluralDisplayName": "",
         "primaryKey": "sessionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.ResearchSession.closedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1463,24 +1755,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hypothesisCount": {
+          "isDeepSurvey": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "HypothesisCount",
-            "rid": "ri.ResearchSession.hypothesisCount",
+            "displayName": "IsDeepSurvey",
+            "rid": "ri.ResearchSession.isDeepSurvey",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.ResearchSession.isCompleted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1499,12 +1791,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "researcherName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResearcherName",
-            "rid": "ri.ResearchSession.researcherName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "researcherId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResearcherId",
+            "rid": "ri.ResearchSession.researcherId",
             "status": {
               "type": "active"
             },
@@ -1517,6 +1821,18 @@
             },
             "displayName": "SessionId",
             "rid": "ri.ResearchSession.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionStatus",
+            "rid": "ri.ResearchSession.sessionStatus",
             "status": {
               "type": "active"
             },
@@ -1569,7 +1885,7 @@
     "SpiritEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1578,29 +1894,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "residentSpirits",
+          "apiName": "residingSpirits",
           "cardinality": "MANY",
-          "displayName": "residentSpirits",
-          "linkTypeRid": "ri.SpiritEntity.spirit-dwells-in-district.WaterCityDistrict",
+          "displayName": "residingSpirits",
+          "linkTypeRid": "ri.SpiritEntity.spirit-resides-in-district.WaterCityDistrict",
           "objectTypeApiName": "WaterCityDistrict",
           "status": "ACTIVE"
         },
         {
-          "apiName": "investigatingSession",
+          "apiName": "researchSession",
           "cardinality": "ONE",
-          "displayName": "investigatingSession",
+          "displayName": "researchSession",
           "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.ResearchSession.research-session-investigates-spirit.SpiritEntity",
+          "linkTypeRid": "ri.ResearchSession.research-session-studies-spirit.SpiritEntity",
           "objectTypeApiName": "ResearchSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceArtifact",
+          "apiName": "governingArtifact",
           "cardinality": "ONE",
-          "displayName": "sourceArtifact",
+          "displayName": "governingArtifact",
           "foreignKeyPropertyApiName": "artifactId",
-          "linkTypeRid": "ri.StoryBibleArtifact.story-bible-informs-spirit.SpiritEntity",
+          "linkTypeRid": "ri.StoryBibleArtifact.story-bible-governs-spirit.SpiritEntity",
           "objectTypeApiName": "StoryBibleArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.spirit-in-physics-sip-to-repository-anchor.SpiritEntity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.spirit-in-physics-sip-to-canonical-parent.SpiritEntity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1608,7 +1942,7 @@
         "aliases": [],
         "apiName": "SpiritEntity",
         "datasources": [],
-        "description": "A living spirit character within the Spirit in Physics world, representing the player's companion or NPC presence in the water-city.",
+        "description": "A living spirit character in the SIP world, representing the game's inhabitants that players can interact with and accompany.",
         "displayName": "Spirit Entity",
         "icon": {
           "color": "#2D72D2",
@@ -1618,12 +1952,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "affinityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AffinityLevel",
+            "rid": "ri.SpiritEntity.affinityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "artifactId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ArtifactId",
             "rid": "ri.SpiritEntity.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "awakenedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AwakenedAt",
+            "rid": "ri.SpiritEntity.awakenedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SpiritEntity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1690,36 +2060,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "harmonyLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "HarmonyLevel",
-            "rid": "ri.SpiritEntity.harmonyLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isDormant": {
+          "isAwakened": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDormant",
-            "rid": "ri.SpiritEntity.isDormant",
+            "displayName": "IsAwakened",
+            "rid": "ri.SpiritEntity.isAwakened",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAwakening": {
+          "lastInteractionAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAwakening",
-            "rid": "ri.SpiritEntity.lastAwakening",
+            "displayName": "LastInteractionAt",
+            "rid": "ri.SpiritEntity.lastInteractionAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SpiritEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SpiritEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1796,7 +2178,7 @@
     "StoryBibleArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,10 +2187,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "derivedSpirits",
+          "apiName": "governedSpirits",
           "cardinality": "MANY",
-          "displayName": "derivedSpirits",
-          "linkTypeRid": "ri.StoryBibleArtifact.story-bible-informs-spirit.SpiritEntity",
+          "displayName": "governedSpirits",
+          "linkTypeRid": "ri.StoryBibleArtifact.story-bible-governs-spirit.SpiritEntity",
           "objectTypeApiName": "SpiritEntity",
           "status": "ACTIVE"
         }
@@ -1817,7 +2199,7 @@
         "aliases": [],
         "apiName": "StoryBibleArtifact",
         "datasources": [],
-        "description": "A canonical narrative artifact from the source story-bible repository that governs in-game content and lore.",
+        "description": "A canonical lore document from the story-bible source of truth that governs narrative consistency across the SIP world.",
         "displayName": "Story Bible Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1827,6 +2209,18 @@
         "pluralDisplayName": "",
         "primaryKey": "artifactId",
         "properties": {
+          "artifactCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactCategory",
+            "rid": "ri.StoryBibleArtifact.artifactCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "artifactId": {
             "dataType": {
               "type": "string"
@@ -1851,12 +2245,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chapterIndex": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChapterIndex",
-            "rid": "ri.StoryBibleArtifact.chapterIndex",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StoryBibleArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.StoryBibleArtifact.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1911,36 +2317,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCanon": {
+          "isCanonical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCanon",
-            "rid": "ri.StoryBibleArtifact.isCanon",
+            "displayName": "IsCanonical",
+            "rid": "ri.StoryBibleArtifact.isCanonical",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRevision": {
+          "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRevision",
-            "rid": "ri.StoryBibleArtifact.lastRevision",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.StoryBibleArtifact.lastSyncedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loreComplexity": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "LoreComplexity",
-            "rid": "ri.StoryBibleArtifact.loreComplexity",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StoryBibleArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StoryBibleArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RevisionCount",
+            "rid": "ri.StoryBibleArtifact.revisionCount",
             "status": {
               "type": "active"
             },
@@ -1981,7 +2411,7 @@
     "WaterCityDistrict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1990,11 +2420,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "dwellingDistrict",
+          "apiName": "hostDistrict",
           "cardinality": "ONE",
-          "displayName": "dwellingDistrict",
+          "displayName": "hostDistrict",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SpiritEntity.spirit-dwells-in-district.WaterCityDistrict",
+          "linkTypeRid": "ri.SpiritEntity.spirit-resides-in-district.WaterCityDistrict",
           "objectTypeApiName": "SpiritEntity",
           "status": "ACTIVE"
         },
@@ -2003,7 +2433,7 @@
           "cardinality": "ONE",
           "displayName": "renderingPipeline",
           "foreignKeyPropertyApiName": "pipelineId",
-          "linkTypeRid": "ri.RenderPipeline.render-pipeline-visualizes-district.WaterCityDistrict",
+          "linkTypeRid": "ri.RenderPipeline.render-pipeline-renders-district.WaterCityDistrict",
           "objectTypeApiName": "RenderPipeline",
           "status": "ACTIVE"
         }
@@ -2012,7 +2442,7 @@
         "aliases": [],
         "apiName": "WaterCityDistrict",
         "datasources": [],
-        "description": "A geographic district within the water-city Tokyo 2065 setting where spirits and storylines are situated.",
+        "description": "A geographic district within the water-city Tokyo 2065 setting, each with its own spirit population and lore.",
         "displayName": "Water City District",
         "icon": {
           "color": "#2D72D2",
@@ -2022,6 +2452,18 @@
         "pluralDisplayName": "",
         "primaryKey": "districtId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaterCityDistrict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2070,12 +2512,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "elevationLevel": {
+          "elevation": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "ElevationLevel",
-            "rid": "ri.WaterCityDistrict.elevationLevel",
+            "displayName": "Elevation",
+            "rid": "ri.WaterCityDistrict.elevation",
             "status": {
               "type": "active"
             },
@@ -2118,24 +2560,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAccessible": {
+          "isSurveyed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAccessible",
-            "rid": "ri.WaterCityDistrict.isAccessible",
+            "displayName": "IsSurveyed",
+            "rid": "ri.WaterCityDistrict.isSurveyed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSurveyed": {
+          "loreCompleteness": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastSurveyed",
-            "rid": "ri.WaterCityDistrict.lastSurveyed",
+            "displayName": "LoreCompleteness",
+            "rid": "ri.WaterCityDistrict.loreCompleteness",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaterCityDistrict.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2160,6 +2614,30 @@
             },
             "displayName": "PopulationDensity",
             "rid": "ri.WaterCityDistrict.populationDensity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaterCityDistrict.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "surveyedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SurveyedAt",
+            "rid": "ri.WaterCityDistrict.surveyedAt",
             "status": {
               "type": "active"
             },
@@ -2196,54 +2674,176 @@
         "titleProperty": "districtId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "spiritInPhysicsSipGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "spiritInPhysicsSipGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.spirit-in-physics-sip-to-repository-anchor.SpiritEntity",
+          "objectTypeApiName": "SpiritEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "spiritInPhysicsSipDomainItems",
+          "cardinality": "MANY",
+          "displayName": "spiritInPhysicsSipDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.spirit-in-physics-sip-to-canonical-parent.SpiritEntity",
+          "objectTypeApiName": "SpiritEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSip",
-    "description": "Ontology for the Spirit in Physics cozy slow-life healing MMO set in water-city Tokyo 2065, modelling game entities, world geography, story artifacts, and research workflows built on the Kami Engine a",
+    "description": "Ontology for the SIP cozy slow-life healing MMO set in water-city Tokyo 2065, governing spirit entities, research sessions, story-bible artifacts, kotoba records, render pipelines, and water-city dist",
     "displayName": "Spirit in Physics Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sip-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

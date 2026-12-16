@@ -18,26 +18,42 @@ import type {
 
 export namespace ResearchSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
     | 'dataPointsCollected'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hypothesisCount'
-    | 'isCompleted'
+    | 'isDeepSurvey'
+    | 'ontologyVerificationState'
     | 'recordId'
-    | 'researcherName'
+    | 'repositoryAnchorId'
+    | 'researcherId'
     | 'sessionId'
+    | 'sessionStatus'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly investigatedSpirits: SpiritEntity.ObjectSet;
-    readonly storingRecord: $SingleLinkAccessor<KotobaRecord>;
+    readonly storageRecord: $SingleLinkAccessor<KotobaRecord>;
+    readonly studiedSpirits: SpiritEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,15 +87,15 @@ export namespace ResearchSession {
     /**
      *   property status: active
      *
-     *   display name: 'HypothesisCount'
+     *   display name: 'IsDeepSurvey'
      */
-    readonly hypothesisCount: $PropType['integer'] | undefined;
+    readonly isDeepSurvey: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +105,27 @@ export namespace ResearchSession {
     /**
      *   property status: active
      *
-     *   display name: 'ResearcherName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly researcherName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResearcherId'
+     */
+    readonly researcherId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SessionId'
      */
     readonly sessionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionStatus'
+     */
+    readonly sessionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +174,7 @@ export interface ResearchSession extends $ObjectTypeDefinition {
     strictProps: ResearchSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'ResearchSession';
-    description: 'An active research session where the player investigates spirit phenomena and lore within the game world.';
+    description: 'A session in which a researcher studies the spirit-in-physics phenomena, collecting data and generating lore.';
     displayName: 'Research Session';
     icon: {
       type: 'blueprint';
@@ -155,19 +183,31 @@ export interface ResearchSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      investigatedSpirits: $ObjectMetadata.Link<SpiritEntity, true>;
-      storingRecord: $ObjectMetadata.Link<KotobaRecord, false>;
+      storageRecord: $ObjectMetadata.Link<KotobaRecord, false>;
+      studiedSpirits: $ObjectMetadata.Link<SpiritEntity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +241,15 @@ export interface ResearchSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HypothesisCount'
+       *   display name: 'IsDeepSurvey'
        */
-      hypothesisCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isDeepSurvey: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +259,27 @@ export interface ResearchSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResearcherName'
+       *   display name: 'RepositoryAnchorId'
        */
-      researcherName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResearcherId'
+       */
+      researcherId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SessionId'
        */
       sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionStatus'
+       */
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

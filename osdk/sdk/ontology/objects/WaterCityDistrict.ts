@@ -18,27 +18,37 @@ import type {
 
 export namespace WaterCityDistrict {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'districtId'
     | 'districtName'
     | 'egressPermitted'
-    | 'elevationLevel'
+    | 'elevation'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAccessible'
-    | 'lastSurveyed'
+    | 'isSurveyed'
+    | 'loreCompleteness'
+    | 'ontologyVerificationState'
     | 'pipelineId'
     | 'populationDensity'
+    | 'repositoryAnchorId'
+    | 'surveyedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dwellingDistrict: $SingleLinkAccessor<SpiritEntity>;
+    readonly hostDistrict: $SingleLinkAccessor<SpiritEntity>;
     readonly renderingPipeline: $SingleLinkAccessor<RenderPipeline>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +76,9 @@ export namespace WaterCityDistrict {
     /**
      *   property status: active
      *
-     *   display name: 'ElevationLevel'
+     *   display name: 'Elevation'
      */
-    readonly elevationLevel: $PropType['integer'] | undefined;
+    readonly elevation: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +100,21 @@ export namespace WaterCityDistrict {
     /**
      *   property status: active
      *
-     *   display name: 'IsAccessible'
+     *   display name: 'IsSurveyed'
      */
-    readonly isAccessible: $PropType['boolean'] | undefined;
+    readonly isSurveyed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyed'
+     *   display name: 'LoreCompleteness'
      */
-    readonly lastSurveyed: $PropType['timestamp'] | undefined;
+    readonly loreCompleteness: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,6 +127,18 @@ export namespace WaterCityDistrict {
      *   display name: 'PopulationDensity'
      */
     readonly populationDensity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SurveyedAt'
+     */
+    readonly surveyedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +181,7 @@ export interface WaterCityDistrict extends $ObjectTypeDefinition {
     strictProps: WaterCityDistrict.StrictProps;
     requiredProps: 'districtId';
     apiName: 'WaterCityDistrict';
-    description: 'A geographic district within the water-city Tokyo 2065 setting where spirits and storylines are situated.';
+    description: 'A geographic district within the water-city Tokyo 2065 setting, each with its own spirit population and lore.';
     displayName: 'Water City District';
     icon: {
       type: 'blueprint';
@@ -162,19 +190,25 @@ export interface WaterCityDistrict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dwellingDistrict: $ObjectMetadata.Link<SpiritEntity, false>;
+      hostDistrict: $ObjectMetadata.Link<SpiritEntity, false>;
       renderingPipeline: $ObjectMetadata.Link<RenderPipeline, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'districtId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,9 @@ export interface WaterCityDistrict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ElevationLevel'
+       *   display name: 'Elevation'
        */
-      elevationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      elevation: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,15 +260,21 @@ export interface WaterCityDistrict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAccessible'
+       *   display name: 'IsSurveyed'
        */
-      isAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSurveyed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyed'
+       *   display name: 'LoreCompleteness'
        */
-      lastSurveyed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      loreCompleteness: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,6 +287,18 @@ export interface WaterCityDistrict extends $ObjectTypeDefinition {
        *   display name: 'PopulationDensity'
        */
       populationDensity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SurveyedAt'
+       */
+      surveyedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

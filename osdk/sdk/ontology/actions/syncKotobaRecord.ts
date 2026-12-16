@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncKotobaRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +47,26 @@ export namespace syncKotobaRecord {
       nullable: true;
       type: 'boolean';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    payloadSizeBytes: {
-      displayName: 'PayloadSizeBytes';
+    payloadDigest: {
+      displayName: 'PayloadDigest';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     recordId: {
       displayName: 'RecordId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    recordNamespace: {
+      displayName: 'RecordNamespace';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,8 +80,20 @@ export namespace syncKotobaRecord {
     replicationFactor: {
       displayName: 'ReplicationFactor';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,11 @@ export namespace syncKotobaRecord {
   };
 
   /**
-   * Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.
+   * Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +125,21 @@ export namespace syncKotobaRecord {
 
     readonly isSynced?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly payloadSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly payloadDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly recordId: ActionParam.PrimitiveType<'string'>;
 
+    readonly recordNamespace: ActionParam.PrimitiveType<'string'>;
+
     readonly recordType: ActionParam.PrimitiveType<'string'>;
 
-    readonly replicationFactor: ActionParam.PrimitiveType<'integer'>;
+    readonly replicationFactor?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace syncKotobaRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.
+     * Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncKotobaRecord.Params,
@@ -132,29 +164,33 @@ export namespace syncKotobaRecord {
 }
 
 /**
- * Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.
+ * Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isSynced]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"integer">} payloadSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} payloadDigest
  * @param {ActionParam.PrimitiveType<"string">} recordId
+ * @param {ActionParam.PrimitiveType<"string">} recordNamespace
  * @param {ActionParam.PrimitiveType<"string">} recordType
- * @param {ActionParam.PrimitiveType<"integer">} replicationFactor
+ * @param {ActionParam.PrimitiveType<"integer">} [replicationFactor]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [syncedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncKotobaRecord extends ActionDefinition<syncKotobaRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncKotobaRecord';
-    description: 'Trigger synchronization of a Kotoba record across the distributed node network, updating replication state and sync timestamp.';
+    description: 'Triggers synchronization of a Kotoba record across the distributed layer, updating isSynced and syncedAt.';
     displayName: 'Sync Kotoba Record';
     modifiedEntities: {
       KotobaRecord: {

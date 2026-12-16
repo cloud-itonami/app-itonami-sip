@@ -11,8 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace awakenSpirit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    affinityLevel: {
+      displayName: 'AffinityLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     artifactId: {
       displayName: 'ArtifactId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    awakenedAt: {
+      displayName: 'AwakenedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,23 +65,29 @@ export namespace awakenSpirit {
       nullable: false;
       type: 'string';
     };
-    harmonyLevel: {
-      displayName: 'HarmonyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    isDormant: {
-      displayName: 'IsDormant';
+    isAwakened: {
+      displayName: 'IsAwakened';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastAwakening: {
-      displayName: 'LastAwakening';
+    lastInteractionAt: {
+      displayName: 'LastInteractionAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sessionId: {
       displayName: 'SessionId';
@@ -98,10 +122,16 @@ export namespace awakenSpirit {
   };
 
   /**
-   * Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.
+   * Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.
    */
   export interface Params {
+    readonly affinityLevel: ActionParam.PrimitiveType<'integer'>;
+
     readonly artifactId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly awakenedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,11 +143,13 @@ export namespace awakenSpirit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harmonyLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly isAwakened?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isDormant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastInteractionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastAwakening?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -133,7 +165,7 @@ export namespace awakenSpirit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.
+     * Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: awakenSpirit.Params,
@@ -148,21 +180,25 @@ export namespace awakenSpirit {
 }
 
 /**
- * Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.
+ * Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} affinityLevel
  * @param {ActionParam.PrimitiveType<"string">} [artifactId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [awakenedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} harmonyLevel
- * @param {ActionParam.PrimitiveType<"boolean">} [isDormant]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAwakening]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAwakened]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInteractionAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [sessionId]
  * @param {ActionParam.PrimitiveType<"string">} spiritName
  * @param {ActionParam.PrimitiveType<"string">} spiritType
@@ -172,7 +208,7 @@ export namespace awakenSpirit {
 export interface awakenSpirit extends ActionDefinition<awakenSpirit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'awakenSpirit';
-    description: 'Transition a dormant spirit entity to an awakened state, incrementing harmony level and updating the last awakening timestamp.';
+    description: 'Awakens a dormant spirit entity, setting isAwakened to true and recording the awakening timestamp.';
     displayName: 'Awaken Spirit';
     modifiedEntities: {
       SpiritEntity: {

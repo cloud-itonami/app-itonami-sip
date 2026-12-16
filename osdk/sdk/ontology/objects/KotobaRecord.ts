@@ -17,16 +17,20 @@ import type {
 
 export namespace KotobaRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSynced'
-    | 'lastSyncedAt'
-    | 'payloadSizeBytes'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
     | 'recordId'
+    | 'recordNamespace'
     | 'recordType'
     | 'replicationFactor'
+    | 'repositoryAnchorId'
+    | 'syncedAt'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +39,12 @@ export namespace KotobaRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +78,27 @@ export namespace KotobaRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'PayloadDigest'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecordId'
      */
     readonly recordId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordNamespace'
+     */
+    readonly recordNamespace: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +111,18 @@ export namespace KotobaRecord {
      *   display name: 'ReplicationFactor'
      */
     readonly replicationFactor: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncedAt'
+     */
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface KotobaRecord extends $ObjectTypeDefinition {
     strictProps: KotobaRecord.StrictProps;
     requiredProps: 'recordId';
     apiName: 'KotobaRecord';
-    description: 'A content-addressed durable record in the Kotoba distributed layer, used for persistent game state and cross-node synchronization.';
+    description: 'A content-addressed durable record in the Kotoba distributed layer, used for game state persistence and cross-node consistency.';
     displayName: 'Kotoba Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface KotobaRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       storedSessions: $ObjectMetadata.Link<ResearchSession, true>;
@@ -158,6 +186,12 @@ export interface KotobaRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'recordId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +225,27 @@ export interface KotobaRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'PayloadDigest'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecordId'
        */
       recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordNamespace'
+       */
+      recordNamespace: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +258,18 @@ export interface KotobaRecord extends $ObjectTypeDefinition {
        *   display name: 'ReplicationFactor'
        */
       replicationFactor: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncedAt'
+       */
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace surveyDistrict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,11 +41,11 @@ export namespace surveyDistrict {
       nullable: false;
       type: 'boolean';
     };
-    elevationLevel: {
-      displayName: 'ElevationLevel';
+    elevation: {
+      displayName: 'Elevation';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,17 +65,23 @@ export namespace surveyDistrict {
       nullable: false;
       type: 'string';
     };
-    isAccessible: {
-      displayName: 'IsAccessible';
+    isSurveyed: {
+      displayName: 'IsSurveyed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastSurveyed: {
-      displayName: 'LastSurveyed';
+    loreCompleteness: {
+      displayName: 'LoreCompleteness';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     pipelineId: {
       displayName: 'PipelineId';
@@ -82,6 +94,18 @@ export namespace surveyDistrict {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    surveyedAt: {
+      displayName: 'SurveyedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,9 +122,11 @@ export namespace surveyDistrict {
   };
 
   /**
-   * Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.
+   * Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly districtId: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +135,7 @@ export namespace surveyDistrict {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly elevationLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly elevation?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -117,13 +143,19 @@ export namespace surveyDistrict {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAccessible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSurveyed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastSurveyed?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly loreCompleteness?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pipelineId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly populationDensity: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly surveyedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +165,7 @@ export namespace surveyDistrict {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.
+     * Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: surveyDistrict.Params,
@@ -148,31 +180,35 @@ export namespace surveyDistrict {
 }
 
 /**
- * Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.
+ * Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} districtId
  * @param {ActionParam.PrimitiveType<"string">} districtName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} elevationLevel
+ * @param {ActionParam.PrimitiveType<"double">} [elevation]
  * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAccessible]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSurveyed]
+ * @param {ActionParam.PrimitiveType<"boolean">} isSurveyed
+ * @param {ActionParam.PrimitiveType<"double">} [loreCompleteness]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [pipelineId]
  * @param {ActionParam.PrimitiveType<"double">} populationDensity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [surveyedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface surveyDistrict extends ActionDefinition<surveyDistrict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'surveyDistrict';
-    description: 'Initiate a cartographic survey of a water-city district, updating population density and last surveyed timestamp.';
+    description: 'Marks a district as surveyed, updates the surveyedAt timestamp, and recalculates lore completeness.';
     displayName: 'Survey District';
     modifiedEntities: {
       WaterCityDistrict: {
